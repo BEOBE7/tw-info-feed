@@ -8292,7 +8292,7 @@
     // 2. APPLICATION STATE & SAFE STORAGE
     // =========================================================================
     const OVERLAY_RELEASE_VERSION = "11.1";
-    const OVERLAY_BUILD_ID = "20261224022049-v1110";
+    const OVERLAY_BUILD_ID = "20261224022248-v1110";
 
     // V11.0 Unified Runtime Error Diagnostic Logger (TW_Overlay_Error.log)
     window.__TW_OVERLAY_ERROR_LOG__ = window.__TW_OVERLAY_ERROR_LOG__ || [];
@@ -26413,10 +26413,6 @@
       const k = String(p || "").trim();
       return V70_PART_KO_MAP[k.toLowerCase()] || k;
     }
-    const V80_TIER_KO_MAP = { Special: "스페셜", Rare: "레어", Valuable: "밸류어블", Normal: "노말" };
-    function v80HammerTierLabel(t) {
-      return V80_TIER_KO_MAP[t] || String(t || "");
-    }
 
     function v70RunGlobalOmniSearch(query) {
       const box = document.getElementById("v70-global-search-dropdown");
@@ -32254,7 +32250,7 @@
       if (!sel) return;
       const part = document.getElementById("v80-ham-part")?.value || "weapon";
       const pool = (V80_HAMMER_BY_PART[part] || V80_HAMMER_BY_PART.weapon).filter((o) => o.tier === "Special" || o.tier === "Rare");
-      sel.innerHTML = pool.map((o) => `<option value="${o.id}" ${o.tier === "Special" ? "selected" : ""}>[${v80HammerTierLabel(o.tier)}] ${v70Esc(o.name)} (${o.prob.toFixed(2)}%)</option>`).join("");
+      sel.innerHTML = pool.map((o) => `<option value="${o.id}" ${o.tier === "Special" ? "selected" : ""}>[${o.tier}] ${v70Esc(o.name)} (${o.prob.toFixed(2)}%)</option>`).join("");
     }
 
     function v80RollHammerSlots(part, slotCnt) {
@@ -32294,9 +32290,9 @@
           st.specialHits++;
           bHits++;
           const spNames = rolled.filter((x) => x.tier === "Special").map((x) => `${x.name} +${x.val}${x.unit}`).join(", ");
-          st.logs.unshift(`[${st.tries.toLocaleString()}회] ★스페셜★ ${spNames}`);
+          st.logs.unshift(`[${st.tries.toLocaleString()}회] ★Special★ ${spNames}`);
         } else if (mode === "one") {
-          st.logs.unshift(`[${st.tries.toLocaleString()}회] ${rolled.map((x) => `[${v80HammerTierLabel(x.tier)}] ${x.name}+${x.val}${x.unit}`).join(" / ")}`);
+          st.logs.unshift(`[${st.tries.toLocaleString()}회] ${rolled.map((x) => `[${x.tier[0]}] ${x.name}+${x.val}${x.unit}`).join(" / ")}`);
         }
         if (mode === "one") break;
         if (mode === "special" && hasSp) break;
@@ -32327,7 +32323,7 @@
         box.innerHTML = st.slots.slice(0, slotCnt).map((s, idx) => `
           <div class="px-3.5 py-2.5 rounded-lg flex items-center justify-between text-xs" style="background:var(--tdb-card-alt); border:1px solid var(--tdb-border);">
             <div><span class="mr-2" style="color:var(--tdb-text-muted);">슬롯 ${idx + 1}</span><strong>${v70Esc(s.name)} +${s.val}${s.unit}</strong></div>
-            <span class="tdb-chip text-[11px]" style="${tierStyle[s.tier] || ""}">${v80HammerTierLabel(s.tier)} · ${s.condProb.toFixed(2)}%</span>
+            <span class="tdb-chip text-[11px]" style="${tierStyle[s.tier] || ""}">${s.tier} · ${s.condProb.toFixed(2)}%</span>
           </div>
         `).join("");
       }
@@ -32336,7 +32332,7 @@
         const cell = (lb, val) => `<div class="p-3 rounded-lg" style="background:var(--tdb-card-alt); border:1px solid var(--tdb-border);"><div class="text-[11px]" style="color:var(--tdb-text-muted);">${lb}</div><div class="text-sm font-bold mt-0.5">${val}</div></div>`;
         cards.innerHTML =
           cell("감정 횟수", `${st.tries.toLocaleString()}회`) +
-          cell("스페셜 당첨", `${st.specialHits.toLocaleString()}회`) +
+          cell("Special 당첨", `${st.specialHits.toLocaleString()}회`) +
           cell("누적 시드", v70FormatManSeed(st.costMan)) +
           cell("슬롯당 Special 합", `${spTotal.toFixed(2)}%`);
       }
@@ -32625,7 +32621,7 @@
       } else if (sub === "hammer") {
         const part = document.getElementById("v80-ham-part")?.value || "weapon";
         html = `<table class="tdb-table"><thead><tr><th>등급</th><th>옵션명</th><th>범위</th><th>기본 확률</th></tr></thead><tbody>` +
-          v80GetHammerPool(part).map((o) => `<tr><td>${v80HammerTierLabel(o.tier)}</td><td>${v70Esc(o.name)}</td><td>${o.min}~${o.max}${o.unit}</td><td>${o.prob.toFixed(2)}%</td></tr>`).join("") + `</tbody></table>`;
+          v80GetHammerPool(part).map((o) => `<tr><td>${o.tier}</td><td>${v70Esc(o.name)}</td><td>${o.min}~${o.max}${o.unit}</td><td>${o.prob.toFixed(2)}%</td></tr>`).join("") + `</tbody></table>`;
       } else if (sub === "kit") {
         const boxMode = document.getElementById("v80-kit-box-type")?.value || "normal";
         const pool = boxMode === "golden" ? V80_KIT_VER9_GOLDEN : V80_KIT_VER9_NORMAL;
