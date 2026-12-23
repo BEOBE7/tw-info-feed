@@ -7271,12 +7271,12 @@
         <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
           <div class="space-y-1">
             <div class="flex flex-wrap items-center gap-2">
-              <h3 class="text-base font-extrabold text-white flex items-center gap-2">
+              <h3 id="share-section-title" class="text-base font-extrabold text-white flex items-center gap-2">
                 <i data-lucide="refresh-cw" class="w-5 h-5 text-zinc-200"></i> 실행 시 자동 패치 확인 &amp; 공유 자동 업데이트 배포 센터
               </h3>
               <span id="badge-current-build-ver" class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-zinc-800/90 text-zinc-200 border border-white/10">v4.7 최신</span>
             </div>
-            <p class="text-xs text-zinc-300 leading-relaxed">
+            <p id="share-section-desc" class="text-xs text-zinc-300 leading-relaxed">
               <strong>원본 HTML</strong>에서 아래 <strong class="text-emerald-300">[🚀 원클릭 공유 배포]</strong> 버튼 한 번만 누르면 21개 자동 검증 후 <strong>GitHub Pages 공용 배포 서버</strong>에 최신 버전이 자동 업로드되어, <strong>다른 사용자의 웹 HTML과 인게임 오버레이 프로그램이 자동으로 최신화</strong>됩니다.
             </p>
           </div>
@@ -7298,11 +7298,11 @@
         <div id="oneclick-share-status" class="hidden rounded-xl px-3.5 py-2.5 text-xs font-bold bg-emerald-950/50 border border-emerald-400/35 text-emerald-200"></div>
 
         <div class="space-y-3 pt-2 border-t border-white/10 text-xs">
-          <div>
+          <div id="share-owner-only-url-wrap">
             <label for="input-update-source-url" class="block font-bold text-zinc-200 mb-1">자동 업데이트 공용 배포 주소 (GitHub Pages 자동 연결됨)</label>
             <input id="input-update-source-url" type="url" value="https://beobe7.github.io/tw-info-feed/release/tw_overlay_patch.json" placeholder="https://beobe7.github.io/tw-info-feed/release/tw_overlay_patch.json" class="w-full px-3.5 py-2 rounded-xl bg-zinc-900/95 border border-white/10 text-white placeholder:text-zinc-500 focus:outline-none focus:border-emerald-400" />
           </div>
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+          <div id="share-options-grid" class="grid grid-cols-1 md:grid-cols-2 gap-3">
             <label class="p-3 rounded-xl bg-zinc-900/80 border border-white/10 flex items-center justify-between gap-3 cursor-pointer">
               <div>
                 <div class="font-bold text-white">실행 시 자동으로 최신 패치 확인 후 업데이트</div>
@@ -7310,7 +7310,7 @@
               </div>
               <input id="chk-auto-update-on-start" type="checkbox" checked class="w-4 h-4 accent-emerald-500 shrink-0" />
             </label>
-            <label class="p-3 rounded-xl bg-zinc-900/80 border border-emerald-400/25 flex items-center justify-between gap-3 cursor-pointer">
+            <label id="share-owner-only-presets-wrap" class="p-3 rounded-xl bg-zinc-900/80 border border-emerald-400/25 flex items-center justify-between gap-3 cursor-pointer">
               <div>
                 <div class="font-bold text-emerald-200">🔒 상대방의 저장된 HUD 위치·사운드·볼륨 100% 고정 보호 (신규 사운드·패턴만 추가)</div>
                 <div class="text-zinc-400 mt-0.5">업데이트 시 공유받은 사용자가 설정해 둔 HUD 좌표, 성우, 사운드 종류, 볼륨은 절대 덮어쓰지 않고 고정합니다.</div>
@@ -7318,11 +7318,11 @@
               <input id="chk-share-include-presets" type="checkbox" checked class="w-4 h-4 accent-emerald-400 shrink-0" />
             </label>
           </div>
-          <div>
+          <div id="share-owner-only-notes-wrap">
             <label for="textarea-release-notes" class="block font-bold text-zinc-200 mb-1">📝 이번 업데이트 패치노트 (실제 업데이트 적용 시 최초 1회만 알림창으로 표시됩니다)</label>
             <textarea id="textarea-release-notes" rows="3" placeholder="예: • 전체화면/창모드 HUD 위치 이동 및 저장 오류 수정&#10;• 전 해상도 자동 감지 및 HUD·사운드 개인 설정 고정 보호 적용" class="w-full px-3.5 py-2 rounded-xl bg-zinc-900/95 border border-white/10 text-white placeholder:text-zinc-500 focus:outline-none focus:border-emerald-400 leading-relaxed"></textarea>
           </div>
-          <div class="p-3 rounded-xl bg-zinc-950/70 border border-white/10 text-[11px] text-zinc-300 leading-relaxed">
+          <div id="share-owner-only-guide-wrap" class="p-3 rounded-xl bg-zinc-950/70 border border-white/10 text-[11px] text-zinc-300 leading-relaxed">
             <strong class="text-emerald-300">🚀 원클릭 공유 배포 안내:</strong>
             원본 HTML에서 <strong>[🚀 원클릭 공유 배포]</strong> 버튼을 한 번 누르면 빌드·검증·GitHub Pages 업로드가 자동 완료됩니다.
             다른 사용자는 인게임 오버레이를 켜면 <strong>프로그램(`TWInGameOverlay.ps1`)과 웹 파일(`tw_web_overlay.html`)이 모두 자동 업데이트</strong>되며, 웹 HTML만 열어둔 경우에도 상단 초록 배너로 즉시 최신 HTML을 받을 수 있습니다.
@@ -8292,7 +8292,7 @@
     // 2. APPLICATION STATE & SAFE STORAGE
     // =========================================================================
     const OVERLAY_RELEASE_VERSION = "11.1";
-    const OVERLAY_BUILD_ID = "20261224020103-v1110";
+    const OVERLAY_BUILD_ID = "20261224020708-v1110";
 
     // V11.0 Unified Runtime Error Diagnostic Logger (TW_Overlay_Error.log)
     window.__TW_OVERLAY_ERROR_LOG__ = window.__TW_OVERLAY_ERROR_LOG__ || [];
@@ -19647,12 +19647,27 @@
         }
       });
 
-      // 원클릭 공유 배포 버튼 (원본 HTML 전용 — 공유용 HTML에서는 자동 숨김)
+      // 원클릭 공유 배포 버튼 (원본 HTML 전용 — 공유용 HTML에서는 배포 설정·공용 주소·안내 모두 숨김)
       const oneClickBtn = document.getElementById("btn-oneclick-share-publish");
       const oneClickStatusEl = document.getElementById("oneclick-share-status");
       if (oneClickBtn) {
         if (EMBEDDED_UPDATE_SOURCE_URL) {
           oneClickBtn.classList.add("hidden");
+          [
+            "share-owner-only-url-wrap",
+            "share-owner-only-presets-wrap",
+            "share-owner-only-notes-wrap",
+            "share-owner-only-guide-wrap",
+            "oneclick-share-status"
+          ].forEach((hid) => document.getElementById(hid)?.classList.add("hidden"));
+          const gridEl = document.getElementById("share-options-grid");
+          if (gridEl) gridEl.classList.remove("md:grid-cols-2");
+          const secTitle = document.getElementById("share-section-title");
+          if (secTitle) secTitle.innerHTML = `<i data-lucide="refresh-cw" class="w-5 h-5 text-emerald-300"></i> 자동 업데이트 상태`;
+          const secDesc = document.getElementById("share-section-desc");
+          if (secDesc) secDesc.textContent = "실행 시 최신 패치를 자동으로 확인해 웹 HTML과 인게임 오버레이를 업데이트합니다. 저장된 개인 HUD 위치·사운드·볼륨 설정은 자동으로 보호됩니다.";
+          const topShareBtn = document.getElementById("btn-open-share-updater");
+          if (topShareBtn) topShareBtn.classList.add("hidden");
         } else {
           const setShareStatus = (text, tone = "emerald") => {
             if (!oneClickStatusEl) return;
