@@ -1,0 +1,1 @@
+(window.__TW_INFO_DEVNOTE_POSTS__ = window.__TW_INFO_DEVNOTE_POSTS__ || {})[746] = {"id":746,"title":"2026년 상반기 성장 환경 개선","posted":"2026-04-21 12:27","cat":"developer","catLabel":"개발노트","html":"<img loading=\"lazy\" src=\"https://lwi.nexon.com/tales/2026/0421_board/dev_CAB85E1836AFA8C1.jpg\" alt=\"\">\r\n        \r\n      \r\n      \r\n        <h2>개발자노트</h2>"};

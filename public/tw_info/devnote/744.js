@@ -1,0 +1,1 @@
+(window.__TW_INFO_DEVNOTE_POSTS__ = window.__TW_INFO_DEVNOTE_POSTS__ || {})[744] = {"id":744,"title":"루미너스, 어비스 보스전, 아페티리아 신규 난이도 추가","posted":"2025-07-01 13:38","cat":"developer","catLabel":"개발노트","html":"<img loading=\"lazy\" src=\"https://lwi.nexon.com/tales/2025/0701_board/note_3402E17552F77AF0.jpg\" alt=\"\">\r\n        \r\n      \r\n      \r\n        <h2>개발자노트</h2>"};

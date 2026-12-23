@@ -1,0 +1,1 @@
+(window.__TW_INFO_DEVNOTE_POSTS__ = window.__TW_INFO_DEVNOTE_POSTS__ || {})[740] = {"id":740,"title":"강화 능력치 효율 개선","posted":"2025-03-04 09:34","cat":"developer","catLabel":"개발노트","html":"<img loading=\"lazy\" src=\"https://lwi.nexon.com/tales/2025/0304_board/board_9F0AF32A2641D06A.jpg\" alt=\"\">\r\n        \r\n      \r\n      \r\n        <h2>강화 능력치 효율 개선</h2>"};
