@@ -8292,7 +8292,7 @@
     // 2. APPLICATION STATE & SAFE STORAGE
     // =========================================================================
     const OVERLAY_RELEASE_VERSION = "11.1";
-    const OVERLAY_BUILD_ID = "20261224022248-v1110";
+    const OVERLAY_BUILD_ID = "20261224022940-v1110";
 
     // V11.0 Unified Runtime Error Diagnostic Logger (TW_Overlay_Error.log)
     window.__TW_OVERLAY_ERROR_LOG__ = window.__TW_OVERLAY_ERROR_LOG__ || [];
@@ -29921,17 +29921,31 @@
       return nums && nums.length ? (Number(nums[nums.length - 1]) || 0) : 0;
     }
 
+    function v70SameEqPart(a, b) {
+      if (!a || !b) return false;
+      return v70PartLabel(a.part) === v70PartLabel(b.part);
+    }
+
+    function v70PickDefaultPartnerForPart(eqArr, baseItem) {
+      if (!baseItem || !Array.isArray(eqArr)) return null;
+      const samePart = eqArr.filter((x) => x !== baseItem && v70SameEqPart(x, baseItem));
+      if (!samePart.length) return null;
+      return samePart.find((x) => (x.name || "").includes("이클립스")) || samePart[0];
+    }
+
     function v70RenderEqCompareBox() {
       const box = document.getElementById("v70-eq-compare-box");
       if (!box) return;
       const eqArr = v72GetOfflineEquipList();
       if (!v70State.cmpSlotA && eqArr.length > 0) v70State.cmpSlotA = eqArr[0];
-      if (!v70State.cmpSlotB && eqArr.length > 1) v70State.cmpSlotB = eqArr.find((x) => (x.name || "").includes("이클립스")) || eqArr[1];
+      if (v70State.cmpSlotA && (!v70State.cmpSlotB || !v70SameEqPart(v70State.cmpSlotA, v70State.cmpSlotB))) {
+        v70State.cmpSlotB = v70PickDefaultPartnerForPart(eqArr, v70State.cmpSlotA);
+      }
       const a = v70State.cmpSlotA, b = v70State.cmpSlotB;
       const statDefs = [["stab", "찌르기"], ["hack", "베기"], ["mag_atk", "마법공격"], ["def", "물리방어"], ["mag_def", "마법방어"], ["hit", "명중"], ["eva", "회피"], ["agi", "민첩"], ["cri", "크리"]];
 
       const cardHtml = (item, label) => {
-        if (!item) return `<div class="lg:col-span-4 p-3 rounded-lg text-xs" style="background:var(--tdb-card-alt); border:1px solid var(--tdb-border);">${label} 미선택</div>`;
+        if (!item) return `<div class="lg:col-span-4 p-3 rounded-lg text-xs" style="background:var(--tdb-card-alt); border:1px solid var(--tdb-border);">${label} 미선택${a ? ` (${v70Esc(v70PartLabel(a.part))} 부위 선택 가능)` : ""}</div>`;
         const iconSrc = v72GetOfflineSprite(item.name);
         return `
           <div class="lg:col-span-4 p-3 rounded-lg flex items-center gap-2.5" style="background:var(--tdb-card-alt); border:1px solid var(--tdb-border);">
@@ -29946,7 +29960,7 @@
       };
 
       const useMax = v70State.cmpMode === "max";
-      const diffRows = (a && b) ? statDefs.map(([k, ko]) => {
+      const diffRows = (a && b && v70SameEqPart(a, b)) ? statDefs.map(([k, ko]) => {
         const va = (useMax ? (a.maxStats?.[k] || a.stats?.[k]) : a.stats?.[k]) || "-";
         const vb = (useMax ? (b.maxStats?.[k] || b.stats?.[k]) : b.stats?.[k]) || "-";
         const ma = v70ParseStatMax(va), mb = v70ParseStatMax(vb);
@@ -29960,7 +29974,7 @@
         ${cardHtml(a, "기준 장비 A")}
         ${cardHtml(b, "비교 장비 B")}
         <div class="lg:col-span-4 p-3 rounded-lg space-y-0.5 max-h-36 overflow-y-auto custom-scroll" style="background:var(--tdb-card-alt); border:1px solid var(--tdb-border);">
-          ${diffRows || `<div class="text-xs" style="color:var(--tdb-text-muted);">비교할 장비를 고르세요.</div>`}
+          ${diffRows || `<div class="text-xs" style="color:var(--tdb-text-muted);">같은 부위(${a ? v70Esc(v70PartLabel(a.part)) : ""}) 장비를 B로 고르세요.</div>`}
         </div>
       `;
     }
@@ -29982,9 +29996,16 @@
       }
       if (cntEl) cntEl.textContent = `${filtered.length.toLocaleString()}개`;
 
+      const curA = v70State.cmpSlotA || eqArr[0] || null;
+      const curB = v70State.cmpSlotB || null;
+      const curAPart = curA ? v70PartLabel(curA.part) : "";
       tbody.innerHTML = filtered.slice(0, 140).map(({ it, realIdx }) => {
         const st = it.stats || {};
         const iconSrc = v72GetOfflineSprite(it.name);
+        const itPartKo = v70PartLabel(it.part);
+        const isA = curA === it;
+        const isB = curB === it;
+        const canB = !curA || v70SameEqPart(curA, it);
         return `
           <tr>
             <td>
@@ -29996,15 +30017,15 @@
                 </div>
               </div>
             </td>
-            <td class="text-xs" style="color:var(--tdb-text-sub);">${v70Esc(v70PartLabel(it.part))}</td>
+            <td class="text-xs" style="color:var(--tdb-text-sub);">${v70Esc(itPartKo)}</td>
             <td class="text-right font-mono">${v70Esc(st.stab || "-")}${it.maxStats?.stab ? `<div class="text-[10.5px]" style="color:var(--tdb-accent);">${v70Esc(it.maxStats.stab)}</div>` : ""}</td>
             <td class="text-right font-mono">${v70Esc(st.hack || "-")}${it.maxStats?.hack ? `<div class="text-[10.5px]" style="color:var(--tdb-accent);">${v70Esc(it.maxStats.hack)}</div>` : ""}</td>
             <td class="text-right font-mono">${v70Esc(st.mag_atk || "-")}${it.maxStats?.mag_atk ? `<div class="text-[10.5px]" style="color:var(--tdb-accent);">${v70Esc(it.maxStats.mag_atk)}</div>` : ""}</td>
             <td class="text-right font-mono text-xs">${v70Esc(st.def || "-")} / ${v70Esc(st.mag_def || "-")}</td>
             <td class="text-right font-mono text-xs">${v70Esc(st.hit || "-")}/${v70Esc(st.eva || "-")}/${v70Esc(st.agi || "-")}/${v70Esc(st.cri || "-")}</td>
             <td class="text-center whitespace-nowrap">
-              <button type="button" data-v70-cmp-a="${realIdx}" class="tdb-btn py-0.5 px-2 text-xs">A</button>
-              <button type="button" data-v70-cmp-b="${realIdx}" class="tdb-btn py-0.5 px-2 text-xs ml-1">B</button>
+              <button type="button" data-v70-cmp-a="${realIdx}" class="tdb-btn py-0.5 px-2 text-xs${isA ? " tdb-btn-primary" : ""}" title="기준 장비 A로 선택">A</button>
+              <button type="button" data-v70-cmp-b="${realIdx}" class="tdb-btn py-0.5 px-2 text-xs ml-1${isB ? " tdb-btn-primary" : ""}${canB ? "" : " opacity-35 cursor-not-allowed"}" title="${canB ? "비교 장비 B로 선택" : `같은 부위(${v70Esc(curAPart)})끼리만 B로 비교할 수 있습니다`}">B</button>
             </td>
           </tr>
         `;
@@ -32936,7 +32957,7 @@
       // DB & Calculators Events
       document.getElementById("v70-eq-search")?.addEventListener("input", debouncePerf(v70RenderEqTable, 90));
       document.getElementById("v70-eq-part")?.addEventListener("change", v70RenderEqTable);
-      document.getElementById("v70-eq-cmp-reset")?.addEventListener("click", () => { v70State.cmpSlotA = null; v70State.cmpSlotB = null; v70RenderEqCompareBox(); });
+      document.getElementById("v70-eq-cmp-reset")?.addEventListener("click", () => { v70State.cmpSlotA = null; v70State.cmpSlotB = null; v70RenderEqCompareBox(); v70RenderEqTable(); });
       document.getElementById("v71-btn-toggle-cmp")?.addEventListener("click", () => {
         document.getElementById("v71-eq-cmp-drawer")?.classList.toggle("hidden");
       });
@@ -32951,15 +32972,41 @@
       document.getElementById("tab-panel-twdbDatabase")?.addEventListener("click", (e) => {
         const btnA = e.target.closest("[data-v70-cmp-a]");
         if (btnA && v72GetOfflineEquipList().length > 0) {
-          v70State.cmpSlotA = v72GetOfflineEquipList()[Number(btnA.getAttribute("data-v70-cmp-a"))];
-          document.getElementById("v71-eq-cmp-drawer")?.classList.remove("hidden");
-          v70RenderEqCompareBox(); return;
+          const eqArr = v72GetOfflineEquipList();
+          const picked = eqArr[Number(btnA.getAttribute("data-v70-cmp-a"))];
+          if (picked) {
+            v70State.cmpSlotA = picked;
+            if (!v70State.cmpSlotB || !v70SameEqPart(picked, v70State.cmpSlotB) || v70State.cmpSlotB === picked) {
+              v70State.cmpSlotB = v70PickDefaultPartnerForPart(eqArr, picked);
+            }
+            document.getElementById("v71-eq-cmp-drawer")?.classList.remove("hidden");
+            v70RenderEqCompareBox();
+            v70RenderEqTable();
+          }
+          return;
         }
         const btnB = e.target.closest("[data-v70-cmp-b]");
         if (btnB && v72GetOfflineEquipList().length > 0) {
-          v70State.cmpSlotB = v72GetOfflineEquipList()[Number(btnB.getAttribute("data-v70-cmp-b"))];
-          document.getElementById("v71-eq-cmp-drawer")?.classList.remove("hidden");
-          v70RenderEqCompareBox(); return;
+          const eqArr = v72GetOfflineEquipList();
+          const picked = eqArr[Number(btnB.getAttribute("data-v70-cmp-b"))];
+          if (picked) {
+            const curA = v70State.cmpSlotA || eqArr[0] || null;
+            if (curA && !v70SameEqPart(curA, picked)) {
+              if (typeof showToast === "function") {
+                showToast(
+                  "⚠️ 같은 부위끼리만 비교할 수 있습니다",
+                  `현재 기준 장비 A는 [${v70PartLabel(curA.part)}]입니다. [${v70PartLabel(picked.part)}]끼리 비교하려면 먼저 [A] 버튼으로 선택해 주세요.`,
+                  "amber"
+                );
+              }
+              return;
+            }
+            v70State.cmpSlotB = picked;
+            document.getElementById("v71-eq-cmp-drawer")?.classList.remove("hidden");
+            v70RenderEqCompareBox();
+            v70RenderEqTable();
+          }
+          return;
         }
         const tBtn = e.target.closest("[data-v70-abil-tier]");
         if (tBtn) { v70State.activeAbilTier = tBtn.getAttribute("data-v70-abil-tier"); v70RenderAbilityDb(); return; }
