@@ -8292,7 +8292,7 @@
     // 2. APPLICATION STATE & SAFE STORAGE
     // =========================================================================
     const OVERLAY_RELEASE_VERSION = "11.1";
-    const OVERLAY_BUILD_ID = "20261224022940-v1110";
+    const OVERLAY_BUILD_ID = "20261224023259-v1110";
 
     // V11.0 Unified Runtime Error Diagnostic Logger (TW_Overlay_Error.log)
     window.__TW_OVERLAY_ERROR_LOG__ = window.__TW_OVERLAY_ERROR_LOG__ || [];
@@ -29917,7 +29917,10 @@
 
     function v70ParseStatMax(valStr) {
       if (!valStr) return 0;
-      const nums = String(valStr).match(/-?\d+/g);
+      const s = String(valStr).trim();
+      const rangeM = s.match(/(-?\d+)\s*[~-]\s*(\d+)/);
+      if (rangeM) return Number(rangeM[2]) || 0;
+      const nums = s.match(/-?\d+/g);
       return nums && nums.length ? (Number(nums[nums.length - 1]) || 0) : 0;
     }
 
