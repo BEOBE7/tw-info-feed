@@ -1155,7 +1155,11 @@ def push_to_github_pages_repo_if_configured(out_dir, changed_total, summary_line
                 dst_f = os.path.join(t_dir, fn)
                 if not os.path.isfile(dst_f) or os.path.getsize(src_f) != os.path.getsize(dst_f) or int(os.path.getmtime(src_f)) > int(os.path.getmtime(dst_f)):
                     shutil.copy2(src_f, dst_f)
-        kwargs = {"cwd": repo_dir, "capture_output": True, "timeout": 90}
+        env = os.environ.copy()
+        if os.name == "nt":
+            extra = [r"C:\Program Files\Git\cmd", r"C:\Program Files\GitHub CLI"]
+            env["PATH"] = os.pathsep.join(extra + [env.get("PATH", "")])
+        kwargs = {"cwd": repo_dir, "capture_output": True, "timeout": 90, "env": env}
         if os.name == "nt":
             kwargs["creationflags"] = 0x08000000
         subprocess.run([git_bin, "pull", "--rebase", "--autostash"], **kwargs)
@@ -1204,7 +1208,7 @@ def main():
     e_add, e_upd = sync_nexon_events(events_by_id)
     timed_payload, te_chg = sync_nexon_timed_events(events_by_id, old_te)
 
-    now_str = time.strftime("%Y-%m-%d %H:%M")
+    now_str = kst_now().strftime("%Y-%m-%d %H:%M")
     posts_sorted = sorted(posts_by_id.values(), key=lambda x: int(x["id"]), reverse=True)
     notices_sorted = sorted(notices_by_id.values(), key=lambda x: (1 if x.get("pin") else 0, int(x["id"])), reverse=True)
     notices_by_newest = sorted(notices_by_id.values(), key=lambda x: int(x["id"]), reverse=True)
