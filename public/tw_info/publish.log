@@ -1,5 +1,3 @@
-[2026-12-26 03:36:40] Start one-click publish buildId=20261226033640-v1120
-[2026-12-26 03:37:55] Avatar share package: unchanged c:\Users\beobe\OneDrive\바탕 화면\유틸\테일즈위버\테일즈 웹 오버레이\공유용\talesdb_avatar_offline.zip 259.8MB
 [2026-12-26 03:37:55] ✅ 원클릭 공유 배포 완료! (빌드 20261226033640-v1120 · 75.2초) — 다른 사용자의 웹 HTML과 인게임 오버레이가 자동 업데이트됩니다. · 아바타 자료 변경 없음(이미 받은 분은 다시 보낼 필요 없음)
 [2026-12-26 04:11:01] Start one-click publish buildId=20261226041101-v1120
 [2026-12-26 04:12:16] Avatar share package: unchanged c:\Users\beobe\OneDrive\바탕 화면\유틸\테일즈위버\테일즈 웹 오버레이\공유용\talesdb_avatar_offline.zip 259.8MB
@@ -78,3 +76,5 @@
 [2026-12-29 00:33:14] ✅ 원클릭 공유 배포 완료! (빌드 20261229003135-v1146 · 99.0초) — 다른 사용자의 웹 HTML과 인게임 오버레이가 자동 업데이트됩니다. · 아바타 자료 변경 없음(이미 받은 분은 다시 보낼 필요 없음)
 [2026-12-29 13:38:52] Share publisher listening on http://127.0.0.1:17892
 [2026-12-29 13:45:23] Share publisher listening on http://127.0.0.1:17892
+[2026-12-29 19:53:41] Share publisher listening on http://127.0.0.1:17892
+[2026-12-30 20:45:10] Share publisher listening on http://127.0.0.1:17892
